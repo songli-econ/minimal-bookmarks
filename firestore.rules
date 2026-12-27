@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidBookmark(data) {
+      return data.keys().hasAll(['url', 'title', 'tags', 'pinned', 'archived', 'createdAt', 'updatedAt'])
+        && data.url is string && data.url.size() > 0 && data.url.size() <= 2048
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 300
+        && (!('note' in data) || (data.note is string && data.note.size() <= 1000))
+        && data.tags is list && data.tags.size() <= 10
+        && data.pinned is bool
+        && data.archived is bool;
+    }
+
+    match /users/{userId}/bookmarks/{bookmarkId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidBookmark(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

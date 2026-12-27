@@ -1,0 +1,17 @@
+{
+  "name": "简签 · 个人极简书签站",
+  "short_name": "简签",
+  "description": "极简个人云端书签站，原生 Firestore 存储与 Google 账号同步",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F7F4",
+  "theme_color": "#18181B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Note: Do NOT ignore node_modules/ or dist/ so Google Cloud Run Starter Tier
+# direct uploads (--no-build) have runtime dependencies and built frontend ready.
+.git/
+.gitignore
+.env
+.env.local
+.local-data/
+tests/
+*.log
+.DS_Store
